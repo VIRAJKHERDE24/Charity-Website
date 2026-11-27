@@ -1,0 +1,203 @@
+/* src/index.css */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --primary:       #f74f22;
+  --primary-dark:  #d93d12;
+  --primary-light: #fff0ec;
+  --secondary:     #1d1d1d;
+  --accent:        #ffc107;
+  --success:       #40d792;
+  --text:          #535353;
+  --text-dark:     #1d1d1d;
+  --text-light:    #888;
+  --text-muted:    #aaa;
+  --bg:            #f9f9f9;
+  --white:         #ffffff;
+  --border:        #e8e8e8;
+  --radius:        6px;
+  --radius-lg:     12px;
+  --shadow:        0 5px 20px rgba(0,0,0,0.08);
+  --shadow-md:     0 10px 40px rgba(0,0,0,0.12);
+  --nav-height:    90px;
+  --topbar-height: 44px;
+  --max-width:     1200px;
+  --font-head:     'Quicksand', sans-serif;
+  --font-body:     'Nunito Sans', sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+button { font-family: inherit; cursor: pointer; }
+input, textarea, select { font-family: inherit; }
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ── Buttons ─────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 30px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: var(--font-body);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+.btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+.btn-primary:hover { background: var(--primary-dark); border-color: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(247,79,34,0.35); }
+.btn-outline { background: transparent; color: var(--primary); border-color: var(--primary); }
+.btn-outline:hover { background: var(--primary); color: #fff; transform: translateY(-2px); }
+.btn-white { background: #fff; color: var(--primary); border-color: #fff; }
+.btn-white:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+.btn-dark { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+.btn-dark:hover { background: var(--primary); border-color: var(--primary); }
+.btn-sm { padding: 9px 22px; font-size: 12px; }
+
+/* ── Section ─────────────────────────────────────────── */
+.section { padding: 90px 0; }
+.section-sm { padding: 60px 0; }
+.section-tag {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 12px;
+}
+.section-title {
+  font-family: var(--font-head);
+  font-size: 38px;
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.25;
+  margin-bottom: 16px;
+}
+.section-desc {
+  font-size: 15px;
+  color: var(--text-light);
+  max-width: 580px;
+  line-height: 1.8;
+}
+
+/* ── Badge ───────────────────────────────────────────── */
+.badge {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.badge-red    { background: var(--primary-light); color: var(--primary); }
+.badge-green  { background: #e6faf3;  color: #40d792; }
+.badge-blue   { background: #e8f4fe;  color: #2196f3; }
+.badge-yellow { background: #fff8e1;  color: #f57c00; }
+
+/* ── Progress bar ────────────────────────────────────── */
+.progress { height: 6px; background: #ececec; border-radius: 10px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--primary); border-radius: 10px; transition: width 1s ease; }
+
+/* ── Input ───────────────────────────────────────────── */
+.input {
+  width: 100%;
+  padding: 13px 18px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 14px;
+  color: var(--text-dark);
+  background: #fff;
+  outline: none;
+  transition: border 0.2s;
+}
+.input:focus { border-color: var(--primary); }
+.input::placeholder { color: var(--text-muted); }
+
+/* ── Card ────────────────────────────────────────────── */
+.card {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+
+/* ── Grid ────────────────────────────────────────────── */
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(500px, 1fr)); gap: 28px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 28px; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
+
+/* ── Scrollbar ───────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-thumb { background: #ddd; border-radius: 10px; }
+
+/* ── Page header ─────────────────────────────────────── */
+.page-header {
+  background: var(--secondary);
+  padding: 60px 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.page-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('https://wgl-dsites.net/bighearts/wp-content/uploads/2020/09/donation_02-800x588.jpg') center/cover;
+  opacity: 0.15;
+}
+.page-header .container { position: relative; z-index: 1; }
+.page-header h1 {
+  font-family: var(--font-head);
+  font-size: 42px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 12px;
+}
+.page-header p { color: rgba(255,255,255,0.7); font-size: 16px; }
+
+/* ── Media Queries ───────────────────────────────────── */
+@media (max-width: 1024px) {
+  .section-title { font-size: 30px; }
+  .grid-3 { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+}
+
+@media (max-width: 768px) {
+  :root { --nav-height: 70px; }
+  .section { padding: 60px 0; }
+  .section-title { font-size: 26px; }
+  .container { padding: 0 16px; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; gap: 20px; }
+  .btn { padding: 11px 22px; font-size: 13px; }
+  .page-header h1 { font-size: 28px; }
+  .page-header { padding: 40px 0; }
+  .hide-mobile { display: none !important; }
+  .show-mobile { display: flex !important; }
+}
+
+@media (max-width: 480px) {
+  .section-title { font-size: 22px; }
+  .container { padding: 0 12px; }
+}
